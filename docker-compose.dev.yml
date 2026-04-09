@@ -6,10 +6,12 @@ services:
       POSTGRES_USER: tcit_user
       POSTGRES_PASSWORD: tcit_pass
       POSTGRES_DB: tcit_db
+      TZ: America/Santiago
     ports:
       - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    
 
 volumes:
   postgres_data:

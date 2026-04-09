@@ -1,23 +1,55 @@
-import { IPostRepository } from "../../domain/repositories/IPostRepository.js";
+import { IPostRepository } from '../../domain/repositories/IPostRepository.js'
+import { prisma } from '../database/prisma.js'
 
 export class PostRepository extends IPostRepository {
   async save(post) {
-    // Implementación para guardar un post en la base de datos
+    const createdPost = await prisma.post.create({
+      data: {
+        title: post.title,
+        content: post.content
+      }
+    })
+    return {
+      id: createdPost.id,
+      title: createdPost.title,
+      content: createdPost.content
+    }
   }
 
   async findAll() {
-    // Implementación para obtener todos los posts de la base de datos
+    const posts = await prisma.post.findMany()
+    return posts.map((post) => ({
+      id: post.id,
+      title: post.title,
+      content: post.content,
+      createdAt: post.createdAt
+    }))
   }
 
-  async findById(id) {
-    // Implementación para encontrar un post por su ID en la base de datos
+  async findById(id) {}
+
+  async findByName(name) {
+    const posts = await prisma.post.findMany({
+      where: {
+        title: {
+          contains: name,
+          mode: 'insensitive'
+        }
+      }
+    })
+    return posts.map((post) => ({
+      id: post.id,
+      title: post.title,
+      content: post.content,
+      createdAt: post.createdAt
+    }))
   }
 
-  async update(post) {
-    // Implementación para actualizar un post en la base de datos
-  }
+  async update(post) {}
 
   async delete(id) {
-    // Implementación para eliminar un post por su ID en la base de datos
+    await prisma.post.delete({
+      where: { id }
+    })
   }
 }
