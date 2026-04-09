@@ -18,6 +18,7 @@ Postgresql (por el momento utilizaremos una DB creada a través de docker )
 
 - Levantar Contenedor de Base de datos.  
   `docker compose -f docker-compose.dev.yml up`.
+  en caso de no encontrar la carpeta, crear en la raiz una carpeta para el volumen llamada postgres-data
 
 - Sincronizar ORM con la base de datos con prisma.
   `npx prisma db push`.
